@@ -1,0 +1,369 @@
+{% extends "sqladmin/base.html" %}
+{% from 'sqladmin/_macros.html' import display_menu %}
+
+{% block head %}
+<style>
+  /* ── FolkFund Dark Theme ────────────────────────────── */
+  :root {
+    --ff-navy:      #0D1B2A;
+    --ff-navy-mid:  #142132;
+    --ff-navy-lt:   #1B2A3B;
+    --ff-teal:      #0D9488;
+    --ff-teal-lt:   #14B8A6;
+    --ff-gold:      #F59E0B;
+    --ff-border:    #1E3448;
+    --ff-gray:      #94A3B8;
+    --ff-gray-dk:   #475569;
+  }
+
+  /* ── Base ── */
+  body, html {
+    background: var(--ff-navy) !important;
+    color: #FFFFFF !important;
+  }
+
+  /* ── Sidebar ── */
+  .navbar-vertical {
+    background: var(--ff-navy-mid) !important;
+    border-right: 1px solid var(--ff-border) !important;
+  }
+  .navbar-dark .navbar-nav .nav-link {
+    color: var(--ff-gray) !important;
+    border-radius: 8px;
+    transition: all 0.2s;
+  }
+  .navbar-dark .navbar-nav .nav-link:hover {
+    color: #FFFFFF !important;
+    background: rgba(13, 148, 136, 0.12) !important;
+  }
+  .navbar-dark .navbar-nav .nav-link.active,
+  .navbar-dark .navbar-nav .nav-item.active > .nav-link {
+    color: var(--ff-teal-lt) !important;
+    background: rgba(13, 148, 136, 0.18) !important;
+  }
+  .navbar-dark .navbar-nav .nav-link svg,
+  .navbar-dark .navbar-nav .nav-link i {
+    color: inherit !important;
+  }
+
+  /* ── Page wrapper ── */
+  .page-wrapper {
+    background: var(--ff-navy) !important;
+  }
+  .page-header {
+    background: var(--ff-navy) !important;
+    border-bottom: 1px solid var(--ff-border) !important;
+  }
+  .page-title { color: #FFFFFF !important; }
+  .page-pretitle { color: var(--ff-gray) !important; }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--ff-navy-mid) !important;
+    border-color: var(--ff-border) !important;
+  }
+  .card-header {
+    background: transparent !important;
+    border-bottom-color: var(--ff-border) !important;
+    color: #FFFFFF !important;
+  }
+  .card-title { color: #FFFFFF !important; }
+
+  /* ── Tables ── */
+  .table {
+    color: #FFFFFF !important;
+    border-color: var(--ff-border) !important;
+  }
+  .table > :not(caption) > * > * {
+    background-color: transparent !important;
+    border-bottom-color: var(--ff-border) !important;
+    color: inherit !important;
+  }
+  .table-hover tbody tr:hover > * {
+    background-color: rgba(13, 148, 136, 0.07) !important;
+  }
+  thead th {
+    color: var(--ff-gray) !important;
+    font-size: 11px !important;
+    letter-spacing: 0.5px !important;
+    text-transform: uppercase !important;
+    border-bottom-color: var(--ff-border) !important;
+  }
+  tbody td { color: #FFFFFF !important; }
+
+  /* ── Buttons ── */
+  .btn-primary {
+    background: var(--ff-teal) !important;
+    border-color: var(--ff-teal) !important;
+    color: #FFFFFF !important;
+  }
+  .btn-primary:hover {
+    background: var(--ff-teal-lt) !important;
+    border-color: var(--ff-teal-lt) !important;
+  }
+  .btn-secondary {
+    background: rgba(13, 148, 136, 0.12) !important;
+    border-color: var(--ff-border) !important;
+    color: var(--ff-teal-lt) !important;
+  }
+  .btn-secondary:hover {
+    background: var(--ff-teal) !important;
+    border-color: var(--ff-teal) !important;
+    color: #FFFFFF !important;
+  }
+  .btn-ghost-secondary {
+    color: var(--ff-gray) !important;
+  }
+  .btn-ghost-secondary:hover {
+    background: rgba(13, 148, 136, 0.1) !important;
+    color: var(--ff-teal-lt) !important;
+  }
+
+  /* ── Forms ── */
+  .form-control, .form-select {
+    background: var(--ff-navy) !important;
+    border-color: var(--ff-border) !important;
+    color: #FFFFFF !important;
+  }
+  .form-control:focus, .form-select:focus {
+    background: var(--ff-navy) !important;
+    border-color: var(--ff-teal) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.2) !important;
+  }
+  .form-control::placeholder { color: var(--ff-gray-dk) !important; }
+  .form-label { color: var(--ff-gray) !important; }
+  .input-group-text {
+    background: var(--ff-navy-lt) !important;
+    border-color: var(--ff-border) !important;
+    color: var(--ff-gray) !important;
+  }
+  .form-check-input {
+    background-color: var(--ff-navy) !important;
+    border-color: var(--ff-border) !important;
+  }
+  .form-check-input:checked {
+    background-color: var(--ff-teal) !important;
+    border-color: var(--ff-teal) !important;
+  }
+
+  /* ── Select2 ── */
+  .select2-container--default .select2-selection--single,
+  .select2-container--default .select2-selection--multiple {
+    background: var(--ff-navy) !important;
+    border-color: var(--ff-border) !important;
+  }
+  .select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #FFFFFF !important;
+  }
+  .select2-dropdown {
+    background: var(--ff-navy-mid) !important;
+    border-color: var(--ff-border) !important;
+  }
+  .select2-container--default .select2-results__option {
+    color: #FFFFFF !important;
+  }
+  .select2-container--default .select2-results__option--highlighted {
+    background: rgba(13, 148, 136, 0.2) !important;
+    color: var(--ff-teal-lt) !important;
+  }
+  .select2-search--dropdown .select2-search__field {
+    background: var(--ff-navy) !important;
+    border-color: var(--ff-border) !important;
+    color: #FFFFFF !important;
+  }
+
+  /* ── Pagination ── */
+  .pagination .page-link {
+    background: var(--ff-navy-mid) !important;
+    border-color: var(--ff-border) !important;
+    color: var(--ff-gray) !important;
+  }
+  .pagination .page-link:hover {
+    background: var(--ff-navy-lt) !important;
+    color: #FFFFFF !important;
+  }
+  .pagination .page-item.active .page-link {
+    background: var(--ff-teal) !important;
+    border-color: var(--ff-teal) !important;
+    color: #FFFFFF !important;
+  }
+
+  /* ── Dropdowns ── */
+  .dropdown-menu {
+    background: var(--ff-navy-mid) !important;
+    border-color: var(--ff-border) !important;
+  }
+  .dropdown-item { color: var(--ff-gray) !important; }
+  .dropdown-item:hover {
+    background: rgba(13, 148, 136, 0.12) !important;
+    color: #FFFFFF !important;
+  }
+  .dropdown-divider { border-color: var(--ff-border) !important; }
+
+  /* ── Badges ── */
+  .badge.bg-primary { background: var(--ff-teal) !important; }
+  .badge.bg-secondary { background: var(--ff-border) !important; color: var(--ff-gray) !important; }
+
+  /* ── Links ── */
+  a { color: var(--ff-teal-lt); }
+  a:hover { color: var(--ff-teal); }
+  .text-muted { color: var(--ff-gray) !important; }
+  .text-secondary { color: var(--ff-gray) !important; }
+
+  /* ── Modal ── */
+  .modal-content {
+    background: var(--ff-navy-mid) !important;
+    border-color: var(--ff-border) !important;
+    color: #FFFFFF !important;
+  }
+  .modal-header {
+    border-bottom-color: var(--ff-border) !important;
+  }
+  .modal-footer {
+    border-top-color: var(--ff-border) !important;
+  }
+
+  /* ── Flatpickr ── */
+  .flatpickr-calendar {
+    background: var(--ff-navy-mid) !important;
+    border-color: var(--ff-border) !important;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5) !important;
+  }
+  .flatpickr-day { color: #FFFFFF !important; }
+  .flatpickr-day:hover { background: rgba(13,148,136,0.15) !important; }
+  .flatpickr-day.selected { background: var(--ff-teal) !important; border-color: var(--ff-teal) !important; }
+  .flatpickr-months, .flatpickr-weekdays { color: var(--ff-gray) !important; }
+  span.flatpickr-weekday { color: var(--ff-gray) !important; }
+
+  /* ── btn-light (Actions, Show/Page) ── */
+  .btn-light {
+    background: var(--ff-navy-lt) !important;
+    border-color: var(--ff-border) !important;
+    color: var(--ff-gray) !important;
+  }
+  .btn-light:hover {
+    background: rgba(13,148,136,0.12) !important;
+    border-color: var(--ff-teal) !important;
+    color: #FFFFFF !important;
+  }
+  .btn-light:disabled,
+  .btn-light[disabled] {
+    background: var(--ff-navy-lt) !important;
+    border-color: var(--ff-border) !important;
+    color: var(--ff-gray-dk) !important;
+    opacity: 0.5 !important;
+  }
+
+  /* ── Search & reset buttons (plain .btn in input-group) ── */
+  #search-button {
+    background: var(--ff-teal) !important;
+    border-color: var(--ff-teal) !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+  }
+  #search-button:hover {
+    background: var(--ff-teal-lt) !important;
+    border-color: var(--ff-teal-lt) !important;
+  }
+  #search-reset {
+    background: var(--ff-navy-lt) !important;
+    border-color: var(--ff-border) !important;
+    color: var(--ff-gray) !important;
+  }
+  #search-reset:hover {
+    background: rgba(239,68,68,0.15) !important;
+    border-color: #EF4444 !important;
+    color: #EF4444 !important;
+  }
+  #search-reset:disabled {
+    background: var(--ff-navy-lt) !important;
+    border-color: var(--ff-border) !important;
+    color: var(--ff-gray-dk) !important;
+    opacity: 0.4 !important;
+  }
+
+  /* ── Card footer (Showing X of Y + pagination row) ── */
+  .card-footer {
+    background: var(--ff-navy-mid) !important;
+    border-top: 1px solid var(--ff-border) !important;
+    color: var(--ff-gray) !important;
+  }
+  .card-footer .text-muted { color: var(--ff-gray) !important; }
+
+  /* ── Card body border-bottom separator above table ── */
+  .card-body.border-bottom {
+    border-bottom-color: var(--ff-border) !important;
+  }
+
+  /* ── Scrollbar (webkit) ── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--ff-navy); }
+  ::-webkit-scrollbar-thumb { background: var(--ff-border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--ff-teal); }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="wrapper">
+  <aside class="navbar navbar-expand-lg navbar-vertical navbar-expand-md navbar-dark">
+    <div class="container-fluid">
+      <h1 class="navbar-brand navbar-brand-autodark" style="padding: 18px 0 14px;">
+        <a href="{{ url_for('admin:index') }}" style="display:flex; align-items:center; gap:12px; text-decoration:none;">
+          <div style="
+            width: 36px; height: 36px;
+            background: #0D9488;
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 18px; color: white;
+            flex-shrink: 0; font-family: system-ui, sans-serif;
+          ">F</div>
+          <div>
+            <div style="font-size: 17px; font-weight: 800; color: #FFFFFF; line-height: 1.1; font-family: system-ui, sans-serif;">FolkFund</div>
+            <div style="font-size: 10px; font-weight: 700; color: #94A3B8; letter-spacing: 1.5px; text-transform: uppercase; font-family: system-ui, sans-serif;">Admin</div>
+          </div>
+        </a>
+      </h1>
+
+      <nav class="navbar navbar-expand-sm" id="navbar-menu">
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          {{ display_menu(admin._menu, request) }}
+        </div>
+      </nav>
+
+      {% if admin.authentication_backend %}
+      <a href="{{ request.url_for('admin:logout') }}" class="btn btn-secondary btn-icon" style="margin-top: 8px;">
+        <i class="fa fa-sign-out"></i>
+        <span>Logout</span>
+      </a>
+      {% endif %}
+    </div>
+  </aside>
+
+  <div class="page-wrapper">
+    <div class="container-fluid">
+      <div class="page-header d-print-none">
+        {% block content_header %}
+        <div class="row align-items-center">
+          <div class="col">
+            <h2 class="page-title">{{ title }}</h2>
+            <div class="page-pretitle">{{ subtitle }}</div>
+          </div>
+        </div>
+        {% endblock %}
+      </div>
+    </div>
+    <div class="page-body flex-grow-1">
+      <div class="container-fluid">
+        <div class="row row-deck row-cards">
+          {% block content %} {% endblock %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

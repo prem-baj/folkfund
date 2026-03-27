@@ -1,0 +1,37 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.python-version
+
+# Environment
+.env
+!.env.example
+firebase-service-account.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Claude Code
+.claude/
+
+# Storage
+storage/
+
+# Tests
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Alembic
+# (keep alembic/versions tracked in git)

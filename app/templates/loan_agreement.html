@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: DejaVu Sans, Arial, sans-serif;
+    font-size: 11pt;
+    color: #1a1a1a;
+    line-height: 1.6;
+  }
+  .page {
+    padding: 30mm 25mm 25mm 25mm;
+  }
+  h1 {
+    font-size: 16pt;
+    text-align: center;
+    margin-bottom: 4mm;
+    color: #0a3d62;
+    letter-spacing: 0.5pt;
+  }
+  .subtitle {
+    text-align: center;
+    color: #555;
+    margin-bottom: 10mm;
+    font-size: 10pt;
+  }
+  .section {
+    margin-bottom: 8mm;
+  }
+  h2 {
+    font-size: 11pt;
+    font-weight: bold;
+    color: #0a3d62;
+    border-bottom: 0.5pt solid #0a3d62;
+    padding-bottom: 1mm;
+    margin-bottom: 3mm;
+    text-transform: uppercase;
+    letter-spacing: 0.3pt;
+  }
+  table.parties {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2mm;
+  }
+  table.parties td {
+    padding: 2mm 3mm;
+    vertical-align: top;
+    width: 50%;
+  }
+  table.parties td:first-child {
+    border-right: 0.5pt solid #ccc;
+  }
+  .label { font-weight: bold; color: #444; font-size: 9pt; }
+  .value { font-size: 11pt; }
+
+  table.terms {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 2mm;
+  }
+  table.terms th {
+    background: #0a3d62;
+    color: white;
+    padding: 2mm 4mm;
+    text-align: left;
+    font-size: 10pt;
+  }
+  table.terms td {
+    padding: 2mm 4mm;
+    border-bottom: 0.3pt solid #ddd;
+    font-size: 10pt;
+  }
+  table.terms tr:nth-child(even) td {
+    background: #f5f8fb;
+  }
+  .amount { font-weight: bold; color: #0a3d62; }
+
+  table.schedule {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 3mm;
+    font-size: 9pt;
+  }
+  table.schedule th {
+    background: #0a3d62;
+    color: white;
+    padding: 1.5mm 2mm;
+    text-align: right;
+  }
+  table.schedule th:first-child { text-align: center; }
+  table.schedule td {
+    padding: 1.5mm 2mm;
+    border-bottom: 0.3pt solid #e0e0e0;
+    text-align: right;
+  }
+  table.schedule td:first-child { text-align: center; }
+  table.schedule tr:nth-child(even) td { background: #f5f8fb; }
+  table.schedule tfoot td {
+    background: #dde9f5;
+    font-weight: bold;
+    border-top: 1pt solid #0a3d62;
+  }
+
+  .clause { margin-bottom: 4mm; }
+  .clause p { text-align: justify; }
+  .clause-num {
+    font-weight: bold;
+    color: #0a3d62;
+  }
+
+  .signatures {
+    margin-top: 15mm;
+    page-break-inside: avoid;
+  }
+  table.sig {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  table.sig td {
+    width: 50%;
+    text-align: center;
+    padding: 2mm 10mm;
+    vertical-align: bottom;
+  }
+  .sig-line {
+    border-top: 1pt solid #1a1a1a;
+    margin-top: 20mm;
+    padding-top: 2mm;
+    font-size: 9pt;
+    color: #444;
+  }
+
+  .pcc3-box {
+    background: #fff3cd;
+    border: 1pt solid #ffc107;
+    border-radius: 2pt;
+    padding: 4mm;
+    margin-top: 4mm;
+    font-size: 10pt;
+  }
+  .pcc3-box strong { color: #856404; }
+
+  .footer {
+    margin-top: 10mm;
+    border-top: 0.5pt solid #ccc;
+    padding-top: 3mm;
+    text-align: center;
+    font-size: 8pt;
+    color: #888;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <h1>UMOWA POŻYCZKI</h1>
+  <p class="subtitle">Zawarta w dniu {{ contract_date }} na podstawie art. 720 Kodeksu Cywilnego</p>
+  <p class="subtitle">Nr umowy: {{ loan_id }}</p>
+
+  <!-- STRONY -->
+  <div class="section">
+    <h2>§1. Strony Umowy</h2>
+    <table class="parties">
+      <tr>
+        <td>
+          <div class="label">POŻYCZKODAWCA</div>
+          <div class="value">{{ lender_name }}</div>
+          <div class="value">Tel: {{ lender_phone }}</div>
+          {% if lender_pesel %}<div class="value">PESEL: {{ lender_pesel }}</div>{% endif %}
+          {% if lender_address %}<div class="value">{{ lender_address }}</div>{% endif %}
+        </td>
+        <td>
+          <div class="label">POŻYCZKOBIORCA</div>
+          <div class="value">{{ borrower_name }}</div>
+          <div class="value">Tel: {{ borrower_phone }}</div>
+          {% if borrower_pesel %}<div class="value">PESEL: {{ borrower_pesel }}</div>{% endif %}
+          {% if borrower_address %}<div class="value">{{ borrower_address }}</div>{% endif %}
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- WARUNKI -->
+  <div class="section">
+    <h2>§2. Warunki Pożyczki</h2>
+    <table class="terms">
+      <tr><th colspan="2">Parametry finansowe</th></tr>
+      <tr>
+        <td>Kwota pożyczki</td>
+        <td class="amount">{{ loan_amount_pln }} PLN</td>
+      </tr>
+      <tr>
+        <td>Oprocentowanie roczne</td>
+        <td class="amount">{{ annual_rate_pct }}%</td>
+      </tr>
+      <tr>
+        <td>Okres spłaty</td>
+        <td>{{ duration_months }} miesięcy</td>
+      </tr>
+      <tr>
+        <td>Miesięczna rata</td>
+        <td class="amount">{{ monthly_installment_pln }} PLN</td>
+      </tr>
+      <tr>
+        <td>Łączna kwota do spłaty</td>
+        <td class="amount">{{ total_repayment_pln }} PLN</td>
+      </tr>
+      <tr>
+        <td>Łączne odsetki</td>
+        <td>{{ total_interest_pln }} PLN</td>
+      </tr>
+      <tr>
+        <td>Data pierwszej raty</td>
+        <td>{{ first_payment_date }}</td>
+      </tr>
+      <tr>
+        <td>Data ostatniej raty</td>
+        <td>{{ last_payment_date }}</td>
+      </tr>
+    </table>
+
+    {% if pcc3_required %}
+    <div class="pcc3-box">
+      <strong>⚠ Uwaga — podatek PCC-3:</strong> Zgodnie z ustawą o podatku od czynności cywilnoprawnych
+      (Dz.U. 2000 nr 86 poz. 959), pożyczka przekraczająca 9 637,00 PLN między osobami spoza rodziny
+      bezpośredniej podlega podatkowi PCC-3 w wysokości 0,5% kwoty pożyczki.
+      Pożyczkobiorca zobowiązany jest do złożenia deklaracji PCC-3 w Urzędzie Skarbowym
+      w ciągu 14 dni od zawarcia umowy.
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- HARMONOGRAM -->
+  <div class="section">
+    <h2>§3. Harmonogram Spłat</h2>
+    <table class="schedule">
+      <thead>
+        <tr>
+          <th>Rata</th>
+          <th>Data płatności</th>
+          <th>Rata (PLN)</th>
+          <th>Kapitał (PLN)</th>
+          <th>Odsetki (PLN)</th>
+          <th>Pozostało (PLN)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in schedule %}
+        <tr>
+          <td>{{ row.month }}</td>
+          <td>{{ row.payment_date }}</td>
+          <td>{{ row.installment_pln }}</td>
+          <td>{{ row.principal_pln }}</td>
+          <td>{{ row.interest_pln }}</td>
+          <td>{{ row.balance_pln }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="2">SUMA</td>
+          <td>{{ total_repayment_pln }}</td>
+          <td>{{ loan_amount_pln }}</td>
+          <td>{{ total_interest_pln }}</td>
+          <td>—</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <!-- POSTANOWIENIA -->
+  <div class="section">
+    <h2>§4. Postanowienia Ogólne</h2>
+
+    <div class="clause">
+      <p><span class="clause-num">1.</span> Pożyczkodawca udziela Pożyczkobiorcy pożyczki pieniężnej
+      w kwocie {{ loan_amount_pln }} PLN (słownie: {{ loan_amount_words }} złotych),
+      a Pożyczkobiorca zobowiązuje się do zwrotu tej kwoty wraz z odsetkami na warunkach
+      określonych w niniejszej umowie.</p>
+    </div>
+
+    <div class="clause">
+      <p><span class="clause-num">2.</span> Oprocentowanie pożyczki wynosi {{ annual_rate_pct }}% w skali roku
+      ({{ monthly_rate_pct }}% miesięcznie). Oprocentowanie nie przekracza maksymalnego oprocentowania
+      dopuszczonego przez art. 359 §2¹ Kodeksu Cywilnego.</p>
+    </div>
+
+    <div class="clause">
+      <p><span class="clause-num">3.</span> Pożyczkobiorca zobowiązuje się do spłaty pożyczki w
+      {{ duration_months }} równych ratach miesięcznych, płatnych do końca każdego miesiąca.
+      W razie opóźnienia spłaty raty, Pożyczkobiorca zobowiązuje się do zapłaty odsetek za opóźnienie
+      w wysokości ustawowych odsetek za opóźnienie.</p>
+    </div>
+
+    <div class="clause">
+      <p><span class="clause-num">4.</span> Wszelkie zmiany niniejszej umowy wymagają formy pisemnej
+      pod rygorem nieważności. Umowa zostaje zawarta na odległość z wykorzystaniem środków komunikacji
+      elektronicznej, zgodnie z art. 72 §1 KC.</p>
+    </div>
+
+    <div class="clause">
+      <p><span class="clause-num">5.</span> W sprawach nieuregulowanych niniejszą umową zastosowanie
+      mają przepisy Kodeksu Cywilnego. Ewentualne spory rozstrzygane będą przez sąd właściwy dla
+      miejsca zamieszkania Pożyczkobiorcy.</p>
+    </div>
+  </div>
+
+  <!-- PODPISY -->
+  <div class="signatures">
+    <h2>§5. Podpisy</h2>
+    <p style="margin-bottom: 3mm; font-size: 10pt;">
+      Umowa zawarta i podpisana elektronicznie za pośrednictwem platformy Folkfund
+      zgodnie z art. 78¹ Kodeksu Cywilnego.
+    </p>
+    <table class="sig">
+      <tr>
+        <td>
+          <div class="sig-line">
+            POŻYCZKODAWCA<br>{{ lender_name }}<br>
+            Podpisano: {{ lender_signed_at }}
+          </div>
+        </td>
+        <td>
+          <div class="sig-line">
+            POŻYCZKOBIORCA<br>{{ borrower_name }}<br>
+            Podpisano: {{ borrower_signed_at }}
+          </div>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="footer">
+    Dokument wygenerowany przez platformę Folkfund | folkfund.pl |
+    Wygenerowano: {{ generated_at }} | ID umowy: {{ loan_id }}
+  </div>
+
+</div>
+</body>
+</html>
